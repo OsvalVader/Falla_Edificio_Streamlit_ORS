@@ -60,18 +60,8 @@ def generar_datos_sinteticos():
     return pd.DataFrame(data)
 
 #Convertimos la base de datos en un archivo csv
-df.to_csv("datos_edificio_fallas.csv", index=False)
-print("Dataset generado y guardado como 'datos_edificio_fallas.csv'")
-
-#Colocamos las variables de la dF en variables individuales
-
-vibracion_x = df['Vibracion_X']
-vibración_y =df['Vibracion_Y']
-humedad = df['Humedad']
-temperatura =df['Temperatura']
-grieta =df['Grietas_mm']
-carga = df['Carga_kg']
-falla = df['Falla']
+#df.to_csv("datos_edificio_fallas.csv", index=False)
+#print("Dataset generado y guardado como 'datos_edificio_fallas.csv'")
 
 
 # Selección de los archivos a cargar / Lógica de carga por formato
@@ -91,6 +81,17 @@ elif opcion_carga == "Excel":
 if df is None:
     st.warning("Usando datos sintéticos de ejemplo. Sube tus datos arriba.")
     df = generar_datos_sinteticos()
+    
+       
+#Colocamos las variables de la dF en variables individuales
+
+vibracion_x = df['Vibracion_X']
+vibración_y =df['Vibracion_Y']
+humedad = df['Humedad']
+temperatura =df['Temperatura']
+grieta =df['Grietas_mm']
+carga = df['Carga_kg']
+falla = df['Falla']
 
 # Vista previa de los 5 primeros dato con df.head()
 st.subheader("📊 Datos Cargados - Vista previa de los datos")
